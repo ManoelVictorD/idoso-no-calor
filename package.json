@@ -2,7 +2,7 @@
   "description": "Simulador completo do vigia IoT de calor para idoso que mora sozinho: temperatura e umidade do quarto, botao de bem-estar, limiar por perfil e escalonamento para a familia quando calor alto e silencio se juntam. Firmware ESP32 incluido, sem hardware para testar.",
   "devDependencies": {
     "@stryker-mutator/core": "^10.1.1",
-    "@stryker-mutator/vitest-runner": "^10.1.1",
+    "@stryker-mutator/vitest-runner": "^10.2.0",
     "@vitest/coverage-v8": "^5.1.2",
     "axe-core": "^4.14.1",
     "jsdom": "^31.3.0",
