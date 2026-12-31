@@ -1,0 +1,3 @@
+# Design - Idoso No Calor
+
+Identidade propria: termometro de parede em barro e cal, sol de dezembro. Paleta #fbf1e2, #c7512c, #2f6fb2; tipografia Georgia, 'Times New Roman', serif nos titulos e 'Trebuchet MS', Verdana, sans-serif no texto; layout padrao, raio 1.4rem. Nunca paleta da consultoria, nunca molde generico: a assinatura visual nasce do objeto do dominio (Termometro de quarto ao lado de botao grande de bem-estar). Estados completos: vazio, erro, carregando, sucesso e salvo. Alvos de toque de pelo menos 44 px, foco visivel, contraste conferido no gate visual, responsivo de 320 a 1920 px.

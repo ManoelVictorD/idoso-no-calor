@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Idoso No Calor - vigia de calor e bem-estar para quem mora sozinho</title>
+<meta name="description" content="Simulador completo do vigia IoT de calor para idoso que mora sozinho: temperatura e umidade do quarto, botao de bem-estar, limiar por perfil e escalonamento para a familia quando calor alto e silencio se juntam. Firmware ESP32 incluido, sem hardware para testar.">
+<meta name="theme-color" content="#fbf1e2">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<script src="./frame-buster.js"></script>
+<script src="./observabilidade-ui.js"></script>
+<link rel="stylesheet" href="./src/styles.css">
+<link rel="stylesheet" href="./elevacao-a11y.css">
+<meta property="og:title" content="Idoso No Calor">
+<meta property="og:description" content="Simulador completo do vigia IoT de calor para idoso que mora sozinho: temperatura e umidade do quarto, botao de bem-estar, limiar por perfil e escalonamento para a familia quando calor alto e silencio se juntam. Firmware ESP32 incluido, sem hardware para testar.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Idoso No Calor", "url": "https://manoelvictord.github.io/idoso-no-calor/", "description": "Simulador completo do vigia IoT de calor para idoso que mora sozinho: temperatura e umidade do quarto, botao de bem-estar, limiar por perfil e escalonamento para a familia quando calor alto e silencio se juntam. Firmware ESP32 incluido, sem hardware para testar.", "inLanguage": "pt-BR", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}}</script>
+</head>
+<body class="layout-padrao">
+<a class="skip-link" href="#conteudo">Pular para o conteudo</a>
+<header class="topo">
+  <div class="topo-grade">
+    <div class="assinatura" role="img" aria-label="Termometro de quarto ao lado de botao grande de bem-estar">
+      <p class="assinatura-nome" aria-hidden="true">Idoso No Calor</p>
+      <ul class="fatos" aria-hidden="true">
+        <li><strong>2,2 mil+</strong><span>municipios no alerta vermelho</span></li>
+        <li><strong>28/12 18h</strong><span>fim da vigencia do alerta</span></li>
+        <li><strong>5 graus</strong><span>acima da media por mais de 5 dias</span></li>
+      </ul>
+    </div>
+    <div class="topo-texto">
+      <p class="kicker">IoT - alerta vermelho de calor ate 28/12/2026</p>
+      <h1>Calor alto e silencio.<span>E ai que a familia precisa saber.</span></h1>
+      <p class="sub">Alerta vermelho ate <strong>28/12/2026</strong> em mais de <strong>2,2 mil municipios</strong>. Simule o quarto, o botao de bem-estar e o escalonamento antes de montar o ESP32 na casa de quem voce ama.</p>
+      <nav class="nav" aria-label="Navegacao principal">
+        <a href="#conferir">Conferir agora</a>
+        <a href="#salvos">Salvos neste aparelho</a>
+        <a href="#fontes">Fontes e datas</a>
+      </nav>
+    </div>
+  </div>
+</header>
+<main id="conteudo" class="coluna">
+  <section id="conferir" class="painel" aria-labelledby="titulo-conferir">
+    <h2 id="titulo-conferir" class="titulo-secao">Simule o quarto e o silencio</h2>
+    <form id="form-conferencia" novalidate>
+      <ol class="trilha">
+      <li class="passo-form"><label class="campo-texto" for="campo-temperatura">
+        <span><span class="passo-num">1</span> Temperatura do quarto em graus Celsius</span>
+        <input id="campo-temperatura" data-campo="temperatura" type="number" min="0" step="any" placeholder="Ex.: 33">
+      </label></li>
+      <li class="passo-form"><label class="campo-texto" for="campo-umidade">
+        <span><span class="passo-num">2</span> Umidade do ar em porcentagem</span>
+        <input id="campo-umidade" data-campo="umidade" type="number" min="0" step="any" placeholder="Ex.: 70">
+      </label></li>
+      <li class="passo-form"><label class="campo-texto" for="campo-silencioHoras">
+        <span><span class="passo-num">3</span> Horas sem confirmar bem-estar</span>
+        <input id="campo-silencioHoras" data-campo="silencioHoras" type="number" min="0" step="any" placeholder="Ex.: 5">
+      </label></li>
+      <li class="passo-form"><fieldset class="campo-opcoes">
+        <legend><span class="passo-num">4</span> Perfil de quem mora sozinho</legend>
+          <label class="opcao"><input type="radio" name="perfil" data-campo="perfil" value="fragil"> Fragil, doenca cronica ou mobilidade reduzida</label>
+          <label class="opcao"><input type="radio" name="perfil" data-campo="perfil" value="autonomo"> Autonomo, sem doenca cronica conhecida</label>
+      </fieldset></li>
+      <li class="passo-form"><fieldset class="campo-opcoes">
+        <legend><span class="passo-num">5</span> O quarto tem ventilacao ou ar-condicionado ligado?</legend>
+          <label class="opcao"><input type="radio" name="ventilacao" data-campo="ventilacao" value="sim"> Sim, ventilado</label>
+          <label class="opcao"><input type="radio" name="ventilacao" data-campo="ventilacao" value="nao"> Nao, quarto fechado e quente</label>
+      </fieldset></li>
+      </ol>
+      <div class="acoes">
+        <button class="botao-principal" type="submit">Avaliar o risco agora</button>
+        <button class="botao-secundario" type="button" id="botao-exemplo">Ver exemplo preenchido</button>
+      </div>
+    </form>
+    <div id="resultado" aria-live="polite"></div>
+  </section>
+  <section id="salvos" class="painel" aria-labelledby="titulo-salvos">
+    <h2 id="titulo-salvos" class="titulo-secao">Salvos neste aparelho</h2>
+    <p class="nota">Nada sai do aparelho. Exporte para guardar ou levar para outro navegador.</p>
+    <div id="lista-salvos"></div>
+    <p id="erro-salvos" class="erro" role="alert" hidden></p>
+    <div class="acoes">
+      <button class="botao-secundario" type="button" id="exportar">Exportar JSON</button>
+      <label class="botao-secundario arquivo">Importar JSON<input id="importar" type="file" accept="application/json"></label>
+    </div>
+  </section>
+  <section id="fontes" class="painel" aria-labelledby="titulo-fontes">
+    <h2 id="titulo-fontes" class="titulo-secao">Fontes, datas e limites</h2>
+    <ul class="fontes">
+        <li>INMET, alerta vermelho de calor emitido em 23/12/2026 e valido ate 28/12/2026 as 18h, cobrindo mais de 2,2 mil municipios, com temperaturas 5 graus acima da media por mais de cinco dias (conferido em 2026-12-23).</li>
+        <li>Idosos, criancas e doentes cronicos sao os mais vulneraveis na onda de calor, conforme divulgacao de dezembro de 2026 sobre o alerta (conferido em 2026-12-23).</li>
+    </ul>
+    <p class="nota">Simulador e firmware de referencia: nao substitui acompanhamento medico nem servico de emergencia. Em mal-estar real, ligue 192. Limiares sao configuraveis por perfil e devem ser combinados com a familia e o profissional de saude.</p>
+  </section>
+</main>
+<footer class="rodape"><p>Idoso No Calor - ferramenta educativa, gratuita e local. Sem cadastro, sem senha, sem coleta.</p></footer>
+<div id="toast" class="toast" role="status"></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
