@@ -1,8 +1,8 @@
 /* styles.css - identidade propria de Idoso No Calor: termometro de parede em barro e cal, sol de dezembro. */
 :root {
   --fundo: #fbf1e2; --superficie: #fffaf2; --tinta: #3a2415;
-  --suave: #453a30; --destaque: #7a1f16; --acento: #1d4e89;
-  --ok: #1f7a5c; --alerta: #6b4a00; --grave: #b3261e;
+  --suave: #33291f; --destaque: #5f150e; --acento: #123a5f;
+  --ok: #14532d; --alerta: #543a00; --grave: #7a1f16;
   --raio: 1.4rem; --fonte-titulo: Georgia, 'Times New Roman', serif; --fonte-texto: 'Trebuchet MS', Verdana, sans-serif;
   --espaco: clamp(1rem, 3vw, 2rem); --largura: 72rem;
 }
