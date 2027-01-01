@@ -4,6 +4,7 @@
 // o alerta sai para o contato configurado na rede local da familia.
 // Limiares configuraveis por perfil; nao e dispositivo medico.
 #include <Arduino.h>
+#include <esp_task_wdt.h>
 
 struct Perfil { float limiarCalor; unsigned long silencioMaxMs; };
 static const Perfil PERFIL_FRAGIL = {30.0f, 4UL * 3600UL * 1000UL};
@@ -27,6 +28,9 @@ void setup() {
   Serial.begin(115200);
   pinMode(PINO_BOTAO, INPUT_PULLUP);
   ultimaConfirmacaoMs = millis();
+  // Watchdog de 10 s: no travado reinicia em vez de calar o vigia.
+  esp_task_wdt_init(10, true);
+  esp_task_wdt_add(NULL);
 }
 void loop() {
   if (digitalRead(PINO_BOTAO) == LOW) {
@@ -36,5 +40,6 @@ void loop() {
   }
   // Leitura do sensor entra aqui (DHT22 ou SHT31), com falha tratada:
   // sensor sem leitura nunca vira nivel zero silencioso.
+  esp_task_wdt_reset();  // alimenta so com o laco vivo e o botao lido
   delay(1000);
 }

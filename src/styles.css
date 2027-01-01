@@ -76,3 +76,15 @@ legend, .campo-texto > span { font-weight: 800; font-size: 1.08rem; margin-botto
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 @media print { .nav, .acoes, #salvos, .toast { display: none !important; } body { background: #fff; } }
+
+/* Cores forçadas do sistema (ESP-16): estado e foco nunca só por cor
+   própria ou sombra; em forced-colors quem manda é a paleta do sistema. */
+@media (forced-colors: active) {
+  * { forced-color-adjust: auto; }
+  body { background: Canvas; color: CanvasText; }
+  a { color: LinkText; }
+  button, input, select, textarea { background: ButtonFace; color: ButtonText; border: 1px solid ButtonText; }
+  :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+  [aria-invalid="true"], .erro, [role="alert"] { color: CanvasText; border: 2px solid Highlight; }
+  .card, section, table, th, td { border-color: CanvasText; box-shadow: none; }
+}
